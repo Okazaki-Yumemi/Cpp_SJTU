@@ -1,0 +1,4 @@
+/home/soyo/Cpp_sjtu/10_cls_struct/kfc/kfc-order/build/CMakeFiles/main.dir
+/home/soyo/Cpp_sjtu/10_cls_struct/kfc/kfc-order/build/CMakeFiles/run.dir
+/home/soyo/Cpp_sjtu/10_cls_struct/kfc/kfc-order/build/CMakeFiles/edit_cache.dir
+/home/soyo/Cpp_sjtu/10_cls_struct/kfc/kfc-order/build/CMakeFiles/rebuild_cache.dir

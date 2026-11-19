@@ -1,0 +1,1 @@
+/usr/bin/c++ -g CMakeFiles/main.dir/main.cpp.o CMakeFiles/main.dir/tools.cpp.o "CMakeFiles/main.dir/alloc-monitor.cpp.o" -o main.exe 
