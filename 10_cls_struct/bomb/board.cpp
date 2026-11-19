@@ -115,57 +115,51 @@ void reveal_helper(Board& Board,int row, int col){
     }
 }
 // 这个函数是暴露给外面的，用作点击的反馈
-void revealCell(Board& Board, int row, int col){
-    //先做拦截
-    if(row < 0|| row >= Board.rows){
+
+void revealCell(Board& board, int row, int col) {
+    // 边界与游戏状态检查
+    if (board.gameOver) return;
+
+    if (row < 0 || row >= board.rows ||
+        col < 0 || col >= board.cols)
         return;
+
+    Cell& cell = board.cells[row][col];
+
+    if (cell.isFlagged || cell.isRevealed)
+        return;
+
+    // 首次有效点击后才布雷
+    if (board.FirstClick) {
+        board.FirstClick = false;
+        placeMine(board, row, col);
     }
-    if(col < 0 || col >= Board.cols){
+
+    // 踩雷
+    if (cell.isMine) {
+        board.gameOver = true;
+        board.explodedRow = row;
+        board.explodedCol = col;
         return;
     }
 
-    if(Board.FirstClick){
-        if(Board.cells[row][col].isFlagged){
-            return;
-        }
-        Board.FirstClick = false;
-        //初始化棋盘.
-        placeMine(Board,row,col);
-        Board.cells[row][col].adjacentMines = countMine(Board,row,col);
-        Board.cells[row][col].isRevealed = true;
-        Board.revealedCount ++;
-        reveal_helper(Board,row,col);
-    }else{
-        if(Board.cells[row][col].isRevealed){
-            return;
-        }
-        if(Board.cells[row][col].isMine){
-            //爆了
-            Board.gameOver = true;
-            Board.explodedRow = row;
-            Board.explodedCol = col;
-            return;
-        }
-        if(Board.cells[row][col].isFlagged){
-            //如果Flag了，不准点。必须取消才行
-            return;
-        }
-        //如果不是，显示数字.
-        Board.cells[row][col].adjacentMines = countMine(Board,row,col);
-        Board.cells[row][col].isRevealed = true;
-        Board.revealedCount ++;
-        //递归的展开别的
-        //单独写一个函数
-        if(Board.cells[row][col].adjacentMines == 0){
-            reveal_helper(Board,row,col);
-        }
+    // 揭开安全格子
+    cell.adjacentMines = countMine(board, row, col);
+    cell.isRevealed = true;
+    board.revealedCount++;
+
+    // 零邻雷格自动展开
+    if (cell.adjacentMines == 0) {
+        reveal_helper(board, row, col);
     }
 
-    if(checkWin(Board)){
-        Board.won = true;
-        Board.gameOver = true;
+    // 胜利判断
+    if (checkWin(board)) {
+        board.won = true;
+        board.gameOver = true;
     }
 }
+
 
 void setFlag(Board& Board, int row, int col){
     // setFlag只有是雷的时候才加数目
