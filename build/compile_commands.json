@@ -1,0 +1,20 @@
+[
+{
+  "directory": "/home/soyo/Cpp_sjtu/build",
+  "command": "/usr/bin/g++   -g -std=c++11 -Wall -O0 -o CMakeFiles/main.dir/main.cpp.o -c /home/soyo/Cpp_sjtu/10_cls_struct/kfc/kfc-order/main.cpp",
+  "file": "/home/soyo/Cpp_sjtu/10_cls_struct/kfc/kfc-order/main.cpp",
+  "output": "CMakeFiles/main.dir/main.cpp.o"
+},
+{
+  "directory": "/home/soyo/Cpp_sjtu/build",
+  "command": "/usr/bin/g++   -g -std=c++11 -Wall -O0 -o CMakeFiles/main.dir/tools.cpp.o -c /home/soyo/Cpp_sjtu/10_cls_struct/kfc/kfc-order/tools.cpp",
+  "file": "/home/soyo/Cpp_sjtu/10_cls_struct/kfc/kfc-order/tools.cpp",
+  "output": "CMakeFiles/main.dir/tools.cpp.o"
+},
+{
+  "directory": "/home/soyo/Cpp_sjtu/build",
+  "command": "/usr/bin/g++   -g -std=c++11 -Wall -O0 -o CMakeFiles/main.dir/alloc-monitor.cpp.o -c /home/soyo/Cpp_sjtu/10_cls_struct/kfc/kfc-order/alloc-monitor.cpp",
+  "file": "/home/soyo/Cpp_sjtu/10_cls_struct/kfc/kfc-order/alloc-monitor.cpp",
+  "output": "CMakeFiles/main.dir/alloc-monitor.cpp.o"
+}
+]

@@ -1,0 +1,4 @@
+/home/soyo/Cpp_sjtu/build/CMakeFiles/main.dir
+/home/soyo/Cpp_sjtu/build/CMakeFiles/run.dir
+/home/soyo/Cpp_sjtu/build/CMakeFiles/edit_cache.dir
+/home/soyo/Cpp_sjtu/build/CMakeFiles/rebuild_cache.dir
